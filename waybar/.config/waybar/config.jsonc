@@ -15,6 +15,7 @@
         "network",
         "cpu",
         "custom/gpu",
+        "custom/shortcuts",
         "memory",
         "power-profiles-daemon",
         "battery",
@@ -54,10 +55,30 @@
     },
 
     "clock": {
-        "interval": 60,
-        "format": "{:%H:%M - %d/%m}",
-        "tooltip": false
+        "interval": 1,
+        "format": "{:%y.%m.%d - %H:%M:%S}",
+        "tooltip": true,
+        "tooltip-format": "{calendar}",
+        "calendar": {
+            "mode": "month",
+            "mode-mon-col": 3,
+            "weeks-pos": "right",
+            "on-scroll": 1,
+            "on-click-right": "mode",
+            "format": {
+                "months":   "{}",
+                "days":     "{}",
+                "weeks":    "W{}",
+                "weekdays": "{}",
+                "today":    "<span color='#ba0d0d'><b>{}</b></span>"
+        }
     },
+    "actions": {
+        "on-click-right": "mode",
+        "on-scroll-up": "shift_up",
+        "on-scroll-down": "shift_down"
+    }
+},
 
     // Detecção dinâmica de dispositivo de áudio
     // Áudio com ícone atenuado e valor padronizado
